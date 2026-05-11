@@ -1,0 +1,82 @@
+
+routing:
+
+  methods:
+
+    PAYOUT:
+      strategy: SMOOTH_WEIGHTED_ROUND_ROBIN
+      steps:
+        - MANDATE
+        - ACTIVE_HOST
+        - STABILITY
+        - AVAILABLE_BALANCE
+
+    CARD:
+      strategy: WEIGHTED_ROUND_ROBIN
+      steps:
+        - MANDATE
+        - ACTIVE_HOST
+
+    FPX:
+      strategy: ROUND_ROBIN
+      steps:
+        - MANDATE
+        - MDR_RATE
+
+    QRIS:
+      strategy: WEIGHTED_RANDOM
+      steps:
+        - MANDATE
+        - STABILITY
+
+
+app:
+  hosts:
+    - id: AMBANK
+      region: MY
+      paymentMethod: PAYOUT
+      hostName: AMBANK
+      active: true
+      stability: 99.2
+      availableBalance: 1000000
+      minAmount: 10
+      maxAmount: 50000
+      successRate: 98.5
+      mdrRate: 1.2
+      weight: 40
+      priority: 1
+      supportedCurrencies:
+        - MYR
+
+    - id: MAYBANK
+      region: MY
+      paymentMethod: PAYOUT
+      hostName: MAYBANK
+      active: true
+      stability: 99.7
+      availableBalance: 2000000
+      minAmount: 5
+      maxAmount: 100000
+      successRate: 99.1
+      mdrRate: 1.1
+      weight: 50
+      priority: 2
+      supportedCurrencies:
+        - MYR
+
+    - id: CURLEC
+      region: MY
+      paymentMethod: PAYOUT
+      hostName: CURLEC
+      active: true
+      stability: 98.8
+      availableBalance: 750000
+      minAmount: 1
+      maxAmount: 25000
+      successRate: 97.9
+      mdrRate: 1.4
+      weight: 10
+      priority: 3
+      supportedCurrencies:
+        - MYR
+
